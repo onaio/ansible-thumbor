@@ -3,7 +3,8 @@
   hosts: all
   vars:
     thumbor_signing_key: ABC123def456
-    thumbor_s3_create_bucket: false
-    ansible_python_interpreter: "/usr/bin/env python2"
-  roles:
-    - role: thumbor
+    thumbor_use_aws_storage: false
+  tasks:
+    - name: Run the role
+      ansible.builtin.include_role:
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"

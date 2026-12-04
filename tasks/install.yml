@@ -23,17 +23,14 @@
     src: "/usr/lib/x86_64-linux-gnu/libboost_{{ thumbor_libboost_python3 }}.a"
     dest: "/usr/lib/x86_64-linux-gnu/libboost_python3.a"
     state: link
+  when: thumbor_libboost_python3 | length > 0
 
 - name: Symbolic link for libboost_python3
   file:
     src: "/usr/lib/x86_64-linux-gnu/libboost_{{ thumbor_libboost_python3 }}.so"
     dest: "/usr/lib/x86_64-linux-gnu/libboost_python3.so"
     state: link
-
-- name: Install virtualenv via pip
-  pip:
-    name: "virtualenv"
-    virtualenv_python:  "{{ thumbor_python_executable }}"
+  when: thumbor_libboost_python3 | length > 0
 
 - name: Delete the Thumbor virtualenv directory
   file:
@@ -48,7 +45,7 @@
     name: "thumbor[all]"
     version: "{{ thumbor_version }}"
     virtualenv: "{{ thumbor_virtualenv_path }}"
-    virtualenv_python: "{{ thumbor_python_executable }}"
+    virtualenv_command: "{{ thumbor_python_executable }} -m venv"
 
 - name: Install thumbor AWS plugin from pypi
   become: true
@@ -56,7 +53,7 @@
   pip:
     name: "git+https://github.com/thumbor-community/aws.git@{{ thumbor_aws_plugin_version }}#egg=tc-aws"
     virtualenv: "{{ thumbor_virtualenv_path }}"
-    virtualenv_python: "{{ thumbor_python_executable }}"
+    virtualenv_command: "{{ thumbor_python_executable }} -m venv"
   when: thumbor_use_aws_storage
 
 - name: Install additional packages
@@ -65,5 +62,5 @@
   pip:
     name: "{{ item }}"
     virtualenv: "{{ thumbor_virtualenv_path }}"
-    virtualenv_python: "{{ thumbor_python_executable }}"
+    virtualenv_command: "{{ thumbor_python_executable }} -m venv"
   with_items: "{{ thumbor_additional_pip_packages }}"

@@ -1,8 +1,0 @@
----
-- hosts: localhost
-  become: true
-  vars:
-    thumbor_signing_key: ABC123def456
-    thumbor_s3_create_bucket: false
-  roles:
-    - ansible-role-thumbor
