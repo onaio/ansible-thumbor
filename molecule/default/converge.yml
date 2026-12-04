@@ -5,6 +5,8 @@
     thumbor_signing_key: ABC123def456
     thumbor_use_aws_storage: false
     thumbor_python_executable: python3
+    # The 7.0.10 sdist no longer builds with current setuptools.
+    thumbor_version: 7.8.0
   tasks:
     - name: Run the role
       ansible.builtin.include_role:
