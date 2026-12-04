@@ -1,5 +1,7 @@
 ---
 galaxy_info:
+  role_name: thumbor
+  namespace: onaio
   author: Stefan Horning
   description: A role that installs and sets up Thumbor for production use
   company: Ona Systems Inc
@@ -8,13 +10,9 @@ galaxy_info:
   platforms:
     - name: Ubuntu
       versions:
-        - precise
-        - quantal
-        - raring
-        - saucy
-        - trusty
-        - utopic
-        - vivid
+        - jammy
+        - noble
+        - resolute
   galaxy_tags:
     - thumbor
     - tcaws
