@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.com/onaio/ansible-thumbor.svg?branch=master)](https://travis-ci.com/onaio/ansible-thumbor)
+[![CI](https://github.com/onaio/ansible-thumbor/actions/workflows/ci.yml/badge.svg)](https://github.com/onaio/ansible-thumbor/actions/workflows/ci.yml)
 
 # Thumbor role
 This role was forked from [mediapeers/ansible-role-thumbor](https://github.com/mediapeers/ansible-role-thumbor).

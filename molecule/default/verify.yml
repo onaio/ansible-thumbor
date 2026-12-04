@@ -1,0 +1,22 @@
+---
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Assert every thumbor process is running
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['thumbor@' ~ item ~ '.service'].state == 'running'
+      loop: "{{ range(1, 5) | list }}"
+
+    - name: Check thumbor answers its healthcheck
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:800{{ item }}/healthcheck"
+        return_content: true
+      register: thumbor_healthcheck
+      until: thumbor_healthcheck.content | default('') is search('WORKING')
+      retries: 15
+      delay: 2
+      loop: "{{ range(1, 5) | list }}"
