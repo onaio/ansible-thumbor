@@ -10,8 +10,8 @@ thumbor_aws_plugin_version: 7.0.1b
 # So before setting this make sure the specified version works
 # with the version of tc_aws set in thumbor_aws_plugin_version,
 # then set it like this:
-thumbor_version: 7.0.10
-thumbor_python_executable: python3.8
+thumbor_version: 7.8.0
+thumbor_python_executable: python3
 thumbor_home: "/home/{{ thumbor_user }}"
 thumbor_virtualenv_path: "{{ thumbor_home }}/.virtualenvs/{{ thumbor_user }}"
 thumbor_shell: "/sbin/nologin"
@@ -19,7 +19,9 @@ thumbor_group: thumbor
 thumbor_user: thumbor
 thumbor_python_path: "{{ thumbor_virtualenv_path }}/lib/{{ thumbor_python_executable }}"
 thumbor_recreate_virtualenv: false
-thumbor_libboost_python3: "python310"
+# Set to a libboost_python suffix such as "python312" to link it as
+# libboost_python3 for extensions built against it.
+thumbor_libboost_python3: ""
 
 thumbor_config_dir: /etc/thumbor
 thumbor_log_dir: /var/log/thumbor
@@ -59,7 +61,7 @@ thumbor_system_dependencies:
   - "libgraphicsmagick++1-dev"
   - "libcurl4-openssl-dev"
   - "libssl-dev"
-  - "libtiff5-dev"
+  - "libtiff-dev"
   - "libopencv-dev"
   - "libjpeg-dev"
   - "libpng-dev"
@@ -68,6 +70,7 @@ thumbor_system_dependencies:
   - "python3-opencv"
   - "python3-pip"
   - "python3-dev"
+  - "python3-venv"
   - "libgnutls28-dev"
   - "libjpeg-progs"
   - "libimage-exiftool-perl"
