@@ -1,5 +1,7 @@
 ---
 galaxy_info:
+  role_name: thumbor
+  namespace: onaio
   author: Stefan Horning
   description: A role that installs and sets up Thumbor for production use
   company: Ona Systems Inc
