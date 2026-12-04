@@ -15,7 +15,7 @@ This role is not only designed to setup Thumbor as an image scaling service but 
 Also unsafe URLs are disabled, meaning you can only use the service with knowing the secret signing key. See `thumbor_signing_key` variable.
 
 ## Requirements
-This role is built for Ubuntu server 18.04 but also might work on other Debian based distros.
+This role is tested on Ubuntu 22.04, 24.04 and 26.04, using the system Python 3 in a virtual environment.
 Also you need an AWS S3 bucket setup and the instance this runs on should assume an IAM role (or user credentials in .aws/ or set the AWS credentials env vars via the variables) to make the
 [AWS plugin](https://github.com/thumbor-community/aws) work (which uses [Boto](https://boto3.readthedocs.org/en/latest/guide/quickstart.html#configuration) to connect to S3).
 
@@ -23,7 +23,8 @@ Also you need an AWS S3 bucket setup and the instance this runs on should assume
 This is the list of role variables with their default values:
 
 * `thumbor_signing_key: ABC123` - Overwrite this to make your thumbor secure! Key that's used to sign requests to Thumbor
-* `thumbor_version: 6.7.0` - optional parameter to restrict Thumbor version number more than tc_aws does
+* `thumbor_version: 7.8.0` - optional parameter to restrict Thumbor version number more than tc_aws does
+* `thumbor_python_executable: python3` - Python used to create the Thumbor virtual environment
 * `thumbor_aws_plugin_version: 6.2.12` - Version of the [tc_aws plugin](https://github.com/thumbor-community/aws) for thumbor
 * `thumbor_user: ubuntu` - User that runs thumbor (through supervisord)
 * `thumbor_config_dir: /etc/thumbor` - Dir that holds the thumbor config files

@@ -4,7 +4,6 @@
   vars:
     thumbor_signing_key: ABC123def456
     thumbor_use_aws_storage: false
-    thumbor_python_executable: python3
   tasks:
     - name: Run the role
       ansible.builtin.include_role:
