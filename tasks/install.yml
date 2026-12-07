@@ -18,6 +18,11 @@
     update_cache: yes
     cache_valid_time: 600
 
+- name: Ensure the venv module for the Thumbor Python is installed
+  apt:
+    pkg: "{{ thumbor_python_executable | basename }}-venv"
+    state: present
+
 - name: Symbolic link for libboost_python3
   file:
     src: "/usr/lib/x86_64-linux-gnu/libboost_{{ thumbor_libboost_python3 }}.a"

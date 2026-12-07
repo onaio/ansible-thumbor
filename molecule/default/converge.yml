@@ -4,6 +4,8 @@
   vars:
     thumbor_signing_key: ABC123def456
     thumbor_use_aws_storage: false
+    # An override without the venv package; the role must still install it.
+    thumbor_system_dependencies: "{{ (lookup('file', lookup('env', 'MOLECULE_PROJECT_DIRECTORY') ~ '/defaults/main.yml') | from_yaml ).thumbor_system_dependencies | reject('search', '-venv$') | list }}"
   tasks:
     - name: Run the role
       ansible.builtin.include_role:

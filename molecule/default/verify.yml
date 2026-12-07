@@ -20,3 +20,11 @@
       retries: 15
       delay: 2
       loop: "{{ range(1, 5) | list }}"
+
+    - name: Gather package facts
+      ansible.builtin.package_facts:
+
+    - name: Assert the venv package is installed despite the dependency override
+      ansible.builtin.assert:
+        that:
+          - "'python3-venv' in ansible_facts.packages"
