@@ -1,0 +1,30 @@
+---
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Assert every thumbor process is running
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['thumbor@' ~ item ~ '.service'].state == 'running'
+      loop: "{{ range(1, 5) | list }}"
+
+    - name: Check thumbor answers its healthcheck
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:800{{ item }}/healthcheck"
+        return_content: true
+      register: thumbor_healthcheck
+      until: thumbor_healthcheck.content | default('') is search('WORKING')
+      retries: 15
+      delay: 2
+      loop: "{{ range(1, 5) | list }}"
+
+    - name: Gather package facts
+      ansible.builtin.package_facts:
+
+    - name: Assert the venv package is installed despite the dependency override
+      ansible.builtin.assert:
+        that:
+          - "'python3-venv' in ansible_facts.packages"
